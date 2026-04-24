@@ -47,11 +47,7 @@ def vertical_gradient_256_scaled(size: Tuple[int, int], reverse=True) -> Image:
 
 
 def stripe_size(full_size: int, pct: float) -> int:
-    if not 0 <= pct <= 0.5:
-        raise ValueError(pct)
-    result = floor(full_size * pct)
-    assert result * 2 <= full_size
-    return result
+    pass
 
 
 class Mixer:
@@ -61,23 +57,22 @@ class Mixer:
 
     @property
     def src_width(self) -> int:
-        return self.source.size[0]
+        pass
 
     @property
     def src_height(self) -> int:
-        return self.source.size[1]
+        pass
 
     @property
     def horizontal_stripe_width(self) -> int:
-        return stripe_size(self.src_width, self.pct)
+        pass
 
     @property
     def vertical_stripe_height(self) -> int:
-        return stripe_size(self.src_height, self.pct)
+        pass
 
     def _left_stripe_image(self):
-        return self.source.crop(
-            (0, 0, self.horizontal_stripe_width, self.src_height))
+        pass
 
     def _right_stripe_image(self):
         return self.source.crop((

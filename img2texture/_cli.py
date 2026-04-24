@@ -16,15 +16,11 @@ from ._tiling import tile
 
 
 def in_pyinstaller() -> bool:
-    return getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS')
+    pass
 
 
 def print_version():
-    comment = constants.__build_timestamp__.split()[0] \
-        if in_pyinstaller() else "pip package"
-    print(f'img2texture {constants.__version__} ({comment})\n'
-          f'{constants.__copyright__}\n'
-          "https://github.com/rtmigo/img2texture")
+    pass
 
 
 class Mode(Enum):
@@ -86,19 +82,19 @@ class ParsedArgs:
 
     @property
     def source(self) -> Path:
-        return Path(self._parsed.source)
+        pass
 
     @property
     def target(self) -> Path:
-        return Path(self._parsed.target)
+        pass
 
     @property
     def overlap_pct(self) -> float:
-        return self._parsed.overlap
+        pass
 
     @property
     def mode(self) -> Mode:
-        return Mode(self._parsed.mode)
+        pass
 
     @property
     def tile(self) -> bool:
@@ -106,9 +102,7 @@ class ParsedArgs:
 
     @property
     def exceptions(self) -> bool:
-        r = self._parsed.trace
-        assert isinstance(r, bool)
-        return r
+        pass
 
 
 def tile_filename(texture: Path) -> Path:
